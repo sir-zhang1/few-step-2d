@@ -49,6 +49,8 @@ Windows 的 PowerShell 可用 `py -3.12 -m venv .venv`，然后把示例中的 `
 
 `smoke` 和 `full` 要求输出目录为空。重新运行时可加 `--root run2`。原始结果保存在 `results/`，这些命令不会覆盖它。计时前请尽量避免同时运行大型计算任务。原始训练累计约 339 秒，完整流程另需评估、计时与绘图。跨平台重训可能有浮点差异，耗时和序列化文件哈希无需相等。
 
+在同一台机器上用相同种子重新训练后，32 个模型保存的 EMA 张量逐项相同，1,216 条评估记录也完全一致。以双月数据的 DDIM 为例，首次运行的 64 次与 8 次调用分别耗时 93.99 和 11.79 毫秒，复验时为 91.66 和 11.50 毫秒。仓库保留首次运行记录。两轮使用相同种子，统计时仍按 8 个种子计算。
+
 若训练意外中断，可运行 `python -m fewstep.train --root run --resume`，核对配置后跳过已经训练好的模型。然后按 [run.py](run.py) 中的顺序执行余下阶段。所有阶段均支持 `python -m fewstep.模块名 --help`。
 
 ## 公平性和计算口径
@@ -81,11 +83,9 @@ Windows 的 PowerShell 可用 `py -3.12 -m venv .venv`，然后把示例中的 `
 - `paired.csv` 里所有差值均为左方法减右方法，`negative` 统计差值小于零的种子数。区间按种子做配对 t 估计，用于描述波动，未校正多重比较。
 - 条件均值表里的 `oracle` 是同网格有限步参考轨迹，仍有离散化误差。`_first` 只把第一次网络预测换为条件均值。`endpoint_rmse` 衡量同起点样本的坐标偏差，与比较整体分布的 MMD² 不同。
 
-## 参考资料及工具说明
+## 参考资料
 
 - [DDPM](https://arxiv.org/abs/2006.11239) 和 [DDIM](https://arxiv.org/abs/2010.02502) 提供噪声回归及确定性采样基础。
 - [Flow Matching](https://arxiv.org/abs/2210.02747) 和 [Rectified Flow](https://arxiv.org/abs/2209.03003) 讨论条件速度、线性插值与重新配对。
 - [Diffusion Meets Flow Matching](https://diffusionflow.github.io/)、[TrigFlow](https://arxiv.org/abs/2410.11081)、[Align Your Steps](https://proceedings.mlr.press/v235/sabour24a.html) 与 [EDM](https://arxiv.org/abs/2206.00364) 介绍采样器对应关系、角度参数化及调度。
 - [A Kernel Two-Sample Test](https://www.jmlr.org/papers/v13/gretton12a.html) 和 [Sliced and Radon Wasserstein Barycenters of Measures](https://doi.org/10.1007/s10851-014-0506-3) 提供分布度量背景。
-
-使用 OpenAI Codex 辅助实验设计、代码编写与调试、运行、结果整理及文档撰写。模型来自本地训练。公开目录仅包含实验所需源码、说明和去身份化结果。
