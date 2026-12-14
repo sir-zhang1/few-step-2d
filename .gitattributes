@@ -2,6 +2,7 @@
 *.md text eol=lf
 *.txt text eol=lf
 results/** -text
+supplement/** -text
 *.pt binary
 *.png binary
 *.pdf binary
