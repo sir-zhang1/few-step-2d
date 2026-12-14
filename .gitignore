@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+run/
+smoke/
+rebuilt/
+*.tmp
+*.log
+.idea/
+.vscode/

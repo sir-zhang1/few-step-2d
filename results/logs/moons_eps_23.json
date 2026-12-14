@@ -1,0 +1,22 @@
+{
+  "data": "moons",
+  "method": "eps",
+  "seed": 23,
+  "config": {
+    "steps": 16000,
+    "batch": 512,
+    "width": 128,
+    "lr": 0.002,
+    "ema": 0.999,
+    "log_every": 200
+  },
+  "parameters": 36866,
+  "seconds": 10.630208124988712,
+  "init_sha256": "31634f272312c1f1e5aa62c2d9b2fff3ff02bc7c65588508aff310f94ae9225a",
+  "batches_sha256": "2b3023a88b44c24f6049fe4941a4563cfbb1a9fb391df98cf5d29e3849c58f1b",
+  "torch": "2.8.0",
+  "python": "3.12.16",
+  "machine": "arm64",
+  "system": "Darwin",
+  "threads": 1
+}

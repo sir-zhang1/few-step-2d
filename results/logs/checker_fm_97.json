@@ -1,0 +1,22 @@
+{
+  "data": "checker",
+  "method": "fm",
+  "seed": 97,
+  "config": {
+    "steps": 16000,
+    "batch": 512,
+    "width": 128,
+    "lr": 0.002,
+    "ema": 0.999,
+    "log_every": 200
+  },
+  "parameters": 36866,
+  "seconds": 10.938224417011952,
+  "init_sha256": "2f479c021170fa1b6e7b3ee3c677359feba7ea4eedaa345c373986878836a8c1",
+  "batches_sha256": "0e58565e6e3fd34d8a3c5d1bdbc882ed33c9b45ef442e6109e658f1138dbcda4",
+  "torch": "2.8.0",
+  "python": "3.12.16",
+  "machine": "arm64",
+  "system": "Darwin",
+  "threads": 1
+}

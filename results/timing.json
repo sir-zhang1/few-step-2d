@@ -1,0 +1,14 @@
+{
+  "device": "cpu",
+  "processor": "arm",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "torch": "2.8.0",
+  "threads": 1,
+  "dtype": "torch.float32",
+  "warmup": 3,
+  "repeats": 11,
+  "n": 4096,
+  "timed": "sample() only, with grid construction"
+}
